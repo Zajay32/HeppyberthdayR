@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday ❤️</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #180f2b, #392044, #692f56);
+        color: white;
+        overflow-x: hidden;
+        text-align: center;
+      }
+
+      button {
+        border: none;
+        cursor: pointer;
+        font-family: inherit;
+      }
+
+      .page {
+        display: none;
+        min-height: 100vh;
+        width: 100%;
+        padding: 30px 20px;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        animation: fadeIn 0.8s ease;
+      }
+
+      .page.active {
+        display: flex;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(15px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* BACKGROUND BINTANG */
+
+      .stars {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: -1;
+        overflow: hidden;
+      }
+
+      .star {
+        position: absolute;
+        width: 3px;
+        height: 3px;
+        background: white;
+        border-radius: 50%;
+        animation: twinkle 2s infinite alternate;
+      }
+
+      @keyframes twinkle {
+        from {
+          opacity: 0.2;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      /* TOMBOL UMUM */
+
+      .btn {
+        background: linear-gradient(135deg, #ff9fc5, #ff5d9e);
+        color: #54213c;
+        padding: 13px 27px;
+        border-radius: 30px;
+        font-weight: 600;
+        margin-top: 25px;
+        box-shadow: 0 5px 20px #ff5d9e55;
+        transition: 0.3s;
+      }
+
+      .btn:hover {
+        transform: scale(1.06);
+      }
+
+      /* HALAMAN 1 - KADO */
+
+      .gift {
+        font-size: 110px;
+        cursor: pointer;
+        animation: bounce 1.5s infinite;
+        filter: drop-shadow(0 0 20px #ff9fc5);
+      }
+
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-15px);
+        }
+      }
+
+      .subtitle {
+        margin-top: 15px;
+        font-size: 14px;
+        color: #ffd5e5;
+      }
+
+      /* HALAMAN 2 - UCAPAN */
+
+      .title {
+        font-family: "Dancing Script", cursive;
+        font-size: 48px;
+        color: #ffb5d2;
+        margin-bottom: 25px;
+      }
+
+      .message-box {
+        width: 100%;
+        max-width: 480px;
+        min-height: 210px;
+        padding: 30px 22px;
+        border: 1px solid #ffffff35;
+        background: #ffffff12;
+        backdrop-filter: blur(10px);
+        border-radius: 22px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .message {
+        font-size: 17px;
+        line-height: 1.9;
+        color: #fff0f6;
+      }
+
+      .message-number {
+        font-size: 12px;
+        color: #ffb5d2;
+        margin-bottom: 15px;
+      }
+
+      /* HALAMAN 3 - GALERI */
+
+      .gallery-title {
+        font-family: "Dancing Script", cursive;
+        font-size: 45px;
+        color: #ffb5d2;
+        margin-bottom: 10px;
+      }
+
+      .gallery-subtitle {
+        font-size: 13px;
+        color: #ffe0ec;
+        margin-bottom: 25px;
+      }
+
+      .gallery-container {
+        width: 100%;
+        max-width: 420px;
+        padding: 12px;
+        border: 1px solid #ffffff35;
+        background: #ffffff12;
+        border-radius: 22px;
+        backdrop-filter: blur(10px);
+      }
+
+      .gallery-slide {
+        display: none;
+        animation: fadeIn 0.5s ease;
+      }
+
+      .gallery-slide.active {
+        display: block;
+      }
+
+      .gallery-slide img,
+      .gallery-slide video {
+        width: 100%;
+        height: 390px;
+        object-fit: cover;
+        border-radius: 15px;
+        background: #160e20;
+      }
+
+      .gallery-caption {
+        margin-top: 15px;
+        font-size: 14px;
+        color: #ffe0ec;
+      }
+
+      .gallery-navigation {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 25px;
+        margin-top: 22px;
+      }
+
+      .nav-btn {
+        width: 43px;
+        height: 43px;
+        border-radius: 50%;
+        background: #ff8fba;
+        color: #54213c;
+        font-size: 20px;
+      }
+
+      #slideNumber {
+        font-size: 13px;
+      }
+
+      .final-text {
+        font-family: "Dancing Script", cursive;
+        font-size: 27px;
+        color: #ffb5d2;
+        margin-top: 30px;
+      }
+      .message {
+        font-size: 17px;
+        line-height: 1.9;
+        color: #fff0f6;
+        min-height: 100px;
+      }
+
+      /* Kursor mesin ketik */
+      .message::after {
+        content: "|";
+        display: inline-block;
+        margin-left: 3px;
+        color: #ffb5d2;
+        animation: kedip 0.7s infinite;
+      }
+
+      @keyframes kedip {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0;
+        }
+      }
+
+      /* RESPONSIVE */
+
+      @media (max-width: 480px) {
+        .title {
+          font-size: 40px;
+        }
+        .gallery-title {
+          font-size: 39px;
+        }
+
+        .gallery-slide img,
+        .gallery-slide video {
+          height: 330px;
+        }
+
+        .message {
+          font-size: 15px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- BINTANG -->
+    <div class="stars" id="stars"></div>
+
+    <!-- MUSIK -->
+    <audio id="backgroundMusic" loop>
+      <source
+        src="lagu/Langit Sore - Selamat Ulang Tahun Sayang (Official Music Video).mp3"
+        type="audio/mpeg"
+      />
+    </audio>
+
+    <!-- HALAMAN 1: KADO -->
+    <section class="page active" id="pageGift">
+      <div class="gift" onclick="bukaKado()">🎁</div>
+
+      <h1 class="title">A Little Surprise</h1>
+
+      <p class="subtitle">Ada sesuatu untukmu. Klik kadonya ya! ❤️</p>
+    </section>
+
+    <!-- HALAMAN 2: UCAPAN -->
+    <section class="page" id="pageMessage">
+      <h1 class="title">Happy Birthday ❤️</h1>
+
+      <p class="subtitle" id="namaPenerima">Sayangku, Rahma Sarita ❤️</p>
+
+      <div class="message-box">
+        <div>
+          <p class="message-number" id="nomorPesan"></p>
+
+          <p class="message" id="isiPesan"></p>
+        </div>
+      </div>
+
+      <!-- TOMBOL LANJUT -->
+      <button class="btn" id="btnLanjut" onclick="lanjutPesan()">
+        💌 Lanjut
+      </button>
+
+      <!-- TOMBOL TERAKHIR -->
+      <button
+        class="btn"
+        id="btnGaleri"
+        onclick="bukaGaleri()"
+        style="display: none"
+      >
+        ❤️ Mau Langsung Ke Isi
+      </button>
+    </section>
+
+    <!-- HALAMAN 3: GALERI -->
+    <section class="page" id="pageGallery">
+      <h1 class="gallery-title">Our Memories ❤️</h1>
+
+      <p class="gallery-subtitle">
+        Beberapa kenangan yang ingin aku simpan bersamamu ✨
+      </p>
+
+      <div class="gallery-container">
+        <!-- FOTO 1 -->
+        <div class="gallery-slide active">
+          <img src="foto/foto1.jpeg" alt="Kenangan pertama" />
+          <p class="gallery-caption">Sebuah cerita yang indah ❤️</p>
+        </div>
+
+        <!-- FOTO 2 -->
+        <div class="gallery-slide">
+          <img src="foto/foto2.jpeg" alt="Kenangan kedua" />
+          <p class="gallery-caption">Momen yang tidak terlupakan 🥰</p>
+        </div>
+
+        <!-- FOTO 3 -->
+        <div class="gallery-slide">
+          <img src="foto/foto3.jpeg" alt="Kenangan ketiga" />
+          <p class="gallery-caption">Senyum yang selalu aku ingat.</p>
+        </div>
+
+        <!-- FOTO 4 -->
+        <div class="gallery-slide">
+          <img src="foto/foto4.jpeg" alt="Kenangan keempat" />
+          <p class="gallery-caption">Semoga selalu ada cerita baru ❤️</p>
+        </div>
+
+        <div class="gallery-slide">
+          <img src="foto/foto5.jpeg" alt="Kenangan Kelima" />
+          <p class="gallery-caption">Momen yang tidak terlupakan 🥰</p>
+        </div>
+
+        <div class="gallery-slide">
+          <img src="foto/foto6.jpeg" alt="Kenangan keenam" />
+          <p class="gallery-caption">Semoga selalu ada cerita baru ❤️</p>
+        </div>
+
+        <div class="gallery-slide">
+          <img src="foto/foto7.jpeg" alt="Kenangan ketujuh" />
+          <p class="gallery-caption">Momen yang tidak terlupakan 🥰</p>
+        </div>
+        <div class="gallery-slide">
+          <img src="foto/foto8.jpeg" alt="Kenangan kedelapan" />
+          <p class="gallery-caption">Semoga selalu ada cerita baru ❤️</p>
+        </div>
+
+        <div class="gallery-slide">
+          <img src="foto/foto9.jpeg" alt="Kenangan kedelapan" />
+          <p class="gallery-caption">Semoga selalu ada cerita baru ❤️</p>
+        </div>
+        <div class="gallery-slide">
+          <img src="foto/foto10.jpeg" alt="Kenangan kedelapan" />
+          <p class="gallery-caption">Semoga selalu ada cerita baru ❤️</p>
+        </div>
+        <!-- VIDEO 1 -->
+        <div class="gallery-slide">
+          <video controls playsinline preload="metadata">
+            <source src="foto/vidio1.mp4" type="video/mp4" />
+          </video>
+          <p class="gallery-caption">Simpan baik-baik kenangan ini 🎬</p>
+        </div>
+
+        <!-- VIDEO 2 -->
+        <div class="gallery-slide">
+          <video controls playsinline preload="metadata">
+            <source src="foto/vidio2.mp4" type="video/mp4" />
+          </video>
+          <p class="gallery-caption">One of my favorite moments ❤️</p>
+        </div>
+
+        <div class="gallery-slide">
+          <video controls playsinline preload="metadata">
+            <source src="foto/vidio3.mp4" type="video/mp4" />
+          </video>
+          <p class="gallery-caption">Simpan baik-baik kenangan ini 🎬</p>
+        </div>
+
+        <div class="gallery-slide">
+          <video controls playsinline preload="metadata">
+            <source src="foto/vid1.mp4" type="video/mp4" />
+          </video>
+          <p class="gallery-caption">Simpan baik-baik kenangan ini 🎬</p>
+        </div>
+
+        <div class="gallery-slide">
+          <video controls playsinline preload="metadata">
+            <source src="foto/vid2.mp4" type="video/mp4" />
+          </video>
+          <p class="gallery-caption">Simpan baik-baik kenangan ini 🎬</p>
+        </div>
+
+        <div class="gallery-slide">
+          <video controls playsinline preload="metadata">
+            <source src="foto/vid3.mp4" type="video/mp4" />
+          </video>
+          <p class="gallery-caption">Simpan baik-baik kenangan ini 🎬</p>
+        </div>
+
+        <div class="gallery-slide">
+          <video controls playsinline preload="metadata">
+            <source src="foto/vid4.mp4" type="video/mp4" />
+          </video>
+          <p class="gallery-caption">Simpan baik-baik kenangan ini 🎬</p>
+        </div>
+      </div>
+
+      <!-- NAVIGASI -->
+      <div class="gallery-navigation">
+        <button class="nav-btn" onclick="gantiSlide(-1)">❮</button>
+
+        <span id="slideNumber">1 / 17</span>
+
+        <button class="nav-btn" onclick="gantiSlide(1)">❯</button>
+      </div>
+
+      <p class="final-text">
+        Terima kasih sudah menjadi bagian dari cerita indah ini ❤️
+      </p>
+    </section>
+
+    <script>
+      // =================================
+      // 1. MEMBUAT BINTANG
+      // =================================
+
+      const stars = document.getElementById("stars");
+
+      for (let i = 0; i < 70; i++) {
+        const star = document.createElement("div");
+
+        star.className = "star";
+        star.style.left = Math.random() * 100 + "%";
+        star.style.top = Math.random() * 100 + "%";
+        star.style.animationDelay = Math.random() * 3 + "s";
+
+        stars.appendChild(star);
+      }
+
+      // =================================
+      // 2. PINDAH HALAMAN
+      // =================================
+
+      function pindahHalaman(idHalaman) {
+        document.querySelectorAll(".page").forEach((page) => {
+          page.classList.remove("active");
+        });
+
+        document.getElementById(idHalaman).classList.add("active");
+
+        window.scrollTo(0, 0);
+      }
+
+      // =================================
+      // 3. MEMBUKA KADO
+      // =================================
+
+      function bukaKado() {
+        // Putar musik
+        const musik = document.getElementById("backgroundMusic");
+
+        musik.play().catch(() => {
+          console.log("Musik belum bisa diputar.");
+        });
+
+        // Langsung masuk halaman ucapan
+        pindahHalaman("pageMessage");
+
+        // Mulai efek mengetik
+        tampilkanPesan();
+      }
+
+      // =================================
+      // 4. DAFTAR UCAPAN
+      // =================================
+
+      const daftarPesan = [
+        "Cieee... ada yang ulang tahun nih! ❤️❤️",
+
+        "Happy Birthday, orang spesial! 🥳",
+
+        "Selamat bertambah usia yaa. Semoga hari ini dipenuhi banyak kebahagiaan dan senyuman.",
+
+        "Nambah tua aja nih, hehe. Semoga makin dewasa, makin bijaksana, tapi jangan sampai kehilangan sisi lucunya yaa. 🤭",
+
+        "Semoga panjang umur, sehat selalu, dilancarkan segala urusannya, dan semua impian yang sedang kamu perjuangkan bisa tercapai. ❤️",
+
+        "Jangan lupa bahagia yaa. jangan terlalu keras sama diri sendiri.",
+
+        "Kalau hari-harimu terasa berat, semoga aku adalah alasan kecil yang bisa bikin kamu tersenyum lagi.❤️",
+
+        "Semoga setiap langkahmu selalu dipermudah, setiap doa baikmu dikabulkan, dan selalu Menjadi Kesayanganya akuu.❤️",
+
+        "Terima kasih sudah hadir dan menjadi seseorang yang begitu istimewa. Kehadiranmu punya arti tersendiri. ❤️",
+
+        "Semoga di usia yang baru ini, lebih banyak hal baik yang datang, lebih banyak cerita indah yang tercipta, dan lebih sedikit air mata yang jatuh.",
+
+        "Tetap jadi diri sendiri yaa, jangan pernah merasa kurang berharga. Kamu sudah hebat dengan caramu sendiri.",
+
+        "Sekali lagi, Happy Birthday!! Semoga semua hal baik selalu menyertaimu. Happy Level Up Day!! 🥳❤️",
+      ];
+
+      let pesanSekarang = 0;
+
+      let typingInterval;
+
+      function efekKetik(teks, elemen, kecepatan = 50) {
+        clearInterval(typingInterval);
+
+        elemen.textContent = "";
+
+        let index = 0;
+
+        typingInterval = setInterval(() => {
+          elemen.textContent += teks.charAt(index);
+
+          index++;
+
+          if (index >= teks.length) {
+            clearInterval(typingInterval);
+          }
+        }, kecepatan);
+      }
+
+      // =================================
+      // 5. MENAMPILKAN UCAPAN
+      // =================================
+
+      function tampilkanPesan() {
+        const isiPesan = document.getElementById("isiPesan");
+
+        // Efek mengetik
+        efekKetik(daftarPesan[pesanSekarang], isiPesan, 100);
+
+        document.getElementById("nomorPesan").textContent =
+          "PESAN " + (pesanSekarang + 1) + " / " + daftarPesan.length;
+
+        const tombolLanjut = document.getElementById("btnLanjut");
+        const tombolGaleri = document.getElementById("btnGaleri");
+
+        if (pesanSekarang === daftarPesan.length - 1) {
+          tombolLanjut.style.display = "none";
+          tombolGaleri.style.display = "inline-block";
+        } else {
+          tombolLanjut.style.display = "inline-block";
+          tombolGaleri.style.display = "none";
+        }
+      }
+
+      // =================================
+      // 6. TOMBOL LANJUT UCAPAN
+      // =================================
+
+      function lanjutPesan() {
+        if (pesanSekarang < daftarPesan.length - 1) {
+          pesanSekarang++;
+
+          tampilkanPesan();
+        }
+      }
+
+      // =================================
+      // 7. MEMBUKA GALERI
+      // =================================
+
+      function bukaGaleri() {
+        pindahHalaman("pageGallery");
+
+        perbaruiSlide();
+      }
+
+      // =================================
+      // 8. SLIDE FOTO DAN VIDEO
+      // =================================
+
+      let slideSekarang = 0;
+
+      const semuaSlide = document.querySelectorAll(".gallery-slide");
+
+      function perbaruiSlide() {
+        semuaSlide.forEach((slide, index) => {
+          const video = slide.querySelector("video");
+
+          if (video) {
+            video.pause();
+            video.currentTime = 0;
+          }
+
+          slide.classList.toggle("active", index === slideSekarang);
+        });
+
+        document.getElementById("slideNumber").textContent =
+          slideSekarang + 1 + " / " + semuaSlide.length;
+      }
+
+      // =================================
+      // 9. NAVIGASI GALERI
+      // =================================
+
+      function gantiSlide(arah) {
+        slideSekarang += arah;
+
+        if (slideSekarang >= semuaSlide.length) {
+          slideSekarang = 0;
+        }
+
+        if (slideSekarang < 0) {
+          slideSekarang = semuaSlide.length - 1;
+        }
+
+        perbaruiSlide();
+      }
+    </script>
+  </body>
+</html>
